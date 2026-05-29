@@ -1,0 +1,146 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест-драйв от Малина Гарден</title>
+    <style>
+        :root {
+            --emerald: #064E3B;
+            --magenta: #BE185D;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background: linear-gradient(rgba(10, 70, 50, 0.7), rgba(10, 70, 50, 0.7)), 
+                        url('https://images.unsplash.com/photo-1598440947619-2c35fd95608d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff; 
+            min-height: 100vh; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        #app { width: 100%; max-width: 500px; }
+
+        .brand-header { text-align: center; color: #fff; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        
+        .glass-card { 
+            background: var(--glass); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px; 
+            padding: 30px; 
+        }
+        
+        .gradient-text { background: linear-gradient(90deg, #52B788, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.6rem; font-weight: 800; margin-bottom: 20px; line-height: 1.3; }
+        
+        p { margin-bottom: 15px; line-height: 1.6; }
+        
+        .option-btn { display: block; width: 100%; padding: 15px; margin-bottom: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: left; }
+        .option-btn:hover { background: var(--magenta); }
+        
+        .nadya-box { margin-top: 20px; }
+        .nadya-label { color: var(--magenta); font-weight: 800; display: block; margin-bottom: 5px; }
+        
+        .btn { display: block; width: 100%; padding: 18px; background: var(--magenta); color: white; border: none; border-radius: 16px; font-weight: 600; cursor: pointer; margin-top: 15px; text-align: center; text-decoration: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="brand-header">Малина Гарден — студия ландшафтного дизайна</div>
+
+    <div id="main-content" class="glass-card">
+        <div id="screen-0">
+            <div class="gradient-text">Готовы ли вы создать сад своими руками?</div>
+            <p>Планируете благоустроить свой участок?</p>
+            <p>Кажется все просто: постелить рулонный газон, воткнуть туи вдоль забора, проложить дорожки…</p>
+            <p>Но современный ландшафт - это скрытая инженерия.</p>
+            <p>Ответьте на 5 вопросов и вы узнаете готовы ли вы пройти этот путь самостоятельно или есть риск слить бюджет?</p>
+            <button class="btn" onclick="nextQ()">НАЧАТЬ ТЕСТ-ДРАЙВ</button>
+        </div>
+
+        <div id="quiz-area" class="hidden">
+            <div id="q-text" style="font-weight: 700; color: #fff; margin-bottom: 15px; font-size: 1.2rem;"></div>
+            <div id="options-area"></div>
+            <div id="nadya-area" class="hidden">
+                <div class="nadya-box">
+                    <span class="nadya-label">НАДЕЖДА КОММЕНТИРУЕТ:</span>
+                    <p id="n-text"></p>
+                </div>
+                <button class="btn" onclick="nextQ()">СЛЕДУЮЩИЙ ВОПРОС</button>
+            </div>
+        </div>
+
+        <div id="analysis-screen" class="hidden">
+            <h2 style="margin-bottom: 15px;">Анализирую ваши ответы...</h2>
+            <div id="progress-bar" style="width: 100%; height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
+                <div id="fill" style="width: 0%; height: 100%; background: var(--magenta); transition: width 2s;"></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2 style="margin-bottom: 10px;">Ваш результат</h2>
+            <div style="font-size: 2rem; font-weight: 800; color: var(--magenta); margin-bottom: 10px;">58%</div>
+            <p>Риск ошибок высок. Самостоятельный ландшафтный дизайн часто приводит к убыткам: растения не приживаются, пространство используется нерационально.</p>
+            <p>Хватит гадать и рисковать бюджетом! Спланируйте свой идеальный участок без лишних трат и ошибок — запишитесь на консультацию прямо сейчас.</p>
+            <a href="https://t.me/Gorbunova_Nadezhda" class="btn">Записаться на консультацию</a>
+            <a href="https://t.me/malina_ld" class="btn" style="background: var(--emerald);">Подписаться на наш Telegram</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const data = [
+        { q: "Вопрос 1/5. Знаете ли вы тип почвы, уровень грунтовых вод и как отвести воду после ливней?", a: ["Да, есть геология и план водоотвода", "Примерно понимаю, где лужи - прокопаю дренаж", "Вода сама впитается, земля визуально ровная"], n: "Ошибки водоотведения ведут к вымоканию газона и подтоплению фундамента. Стоимость исправления многократно превышает стоимость грамотного проектирования." },
+        { q: "Вопрос 2/5. Что важнее всего при проектировании автополива на участке?", a: ["Купить мощный насос", "Разложить дождеватели красиво", "Рассчитать расход воды, давление и зоны покрытия", "Установить таймер и забыть про полив"], n: "Правильный ответ: Рассчитать расход воды, давление в каждой линии и зоны покрытия с учетом типа растений и рельефа." },
+        { q: "Вопрос 3/5. Как планируете подбирать растения для участка?", a: ["Учту инсоляцию, кислотность и их размер через 10 лет", "Куплю в питомнике то, что красиво цветет сейчас", "Посажу то, что посоветовали соседи / интернет"], n: "Маленький саженец может через пару лет превратиться в гиганта, закрыв свет или задавив соседей. Планирование размеров — залог гармонии." },
+        { q: "Вопрос 4/5. Ландшафтные работы требуют серьёзных физических усилий. Кто это сделает?", a: ["Готов провести строительный сезон в сапогах", "Найму разнорабочих и буду сам ими командовать", "Хочу делегировать профессионалам и отдыхать"], n: "Самостоятельная стройка отнимает все силы, а без надзора и проекта рабочие часто совершают ошибки, которые дорого переделывать." },
+        { q: "Вопрос 5/5. Ваша главная цель на участке?", a: ["Сэкономить максимум денег на всём", "Получить красивую картинку как можно быстрее", "Статусное пространство без переделок и стресса"], n: "Выбор профессионального пути гарантирует долговечность сада и отсутствие лишних трат в долгосрочной перспективе." }
+    ];
+
+    let current = -1;
+
+    function nextQ() {
+        current++;
+        if(current === 0) { document.getElementById('screen-0').classList.add('hidden'); document.getElementById('quiz-area').classList.remove('hidden'); }
+        
+        if(current < data.length) {
+            document.getElementById('q-text').innerText = data[current].q;
+            document.getElementById('nadya-area').classList.add('hidden');
+            let opts = "";
+            data[current].a.forEach((txt, i) => opts += `<button class="option-btn" onclick="select(${i})">${txt}</button>`);
+            document.getElementById('options-area').innerHTML = opts;
+        } else {
+            showAnalysis();
+        }
+    }
+
+    function select(i) {
+        document.getElementById('n-text').innerText = data[current].n;
+        document.getElementById('nadya-area').classList.remove('hidden');
+        document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+    }
+
+    function showAnalysis() {
+        document.getElementById('quiz-area').classList.add('hidden');
+        document.getElementById('analysis-screen').classList.remove('hidden');
+        document.getElementById('fill').style.width = '100%';
+        setTimeout(() => {
+            document.getElementById('analysis-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }, 2000);
+    }
+</script>
+</body>
+</html>
+
+```
